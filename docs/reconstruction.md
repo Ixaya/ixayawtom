@@ -61,7 +61,9 @@ identifier also names the DLL the compiler emits (`ixayawto.dll`).
   1, 2, 3 and 5 states; the `.klc` declares shift states, not tables, so a recompilation decides the
   grouping again by itself.
 * **Nothing about behaviour is lost.** The `(virtual key, shift state) → character` grid, the `Cap`
-  attributes, the key names and the scan-code maps are all reproduced and verified cell by cell.
+  attributes and the scan-code maps are all reproduced and verified cell by cell. `KEYNAME_EXT`
+  carries 20 of the 22 names of the binary: the two that contain a third-party mark are deliberately
+  left undeclared (REPORT.md §6.5), and the operating system names those keys instead.
 
 ## How it is verified
 

@@ -48,13 +48,19 @@ table claims.
 ## Build
 
 ```sh
-kbdutool -A -x ixayawto.klc      # 64-bit DLL
-kbdutool -X -x ixayawto.klc      # 32-bit DLL
+kbdutool -u -m ixayawto.klc      # AMD64 DLL (64-bit)
+kbdutool -u -x ixayawto.klc      # x86 DLL (32-bit)
 ```
 
-`kbdutool` is the command-line compiler of the layout editor, and it is not available here, which is
-why the evidence above is a table comparison and not a build log. Once the DLL is built it is packaged
-with that editor's installer.
+`kbdutool` is the command-line compiler of the layout editor. `-u` selects a Unicode source, which is
+what this file is: every non-ASCII cell is written as a hex code point. `-m` builds for AMD64 and `-x`
+for x86 (`x86` is the tool's default); mind that `-a` (lower case) means *non-Unicode*, the opposite of
+what is wanted here. The shipped package also carried IA64 and WOW64 binaries: `-i` builds IA64, and
+`-o` builds WOW64 on the versions whose help lists it (3.40 does, 3.13 does not).
+
+The switches above are the ones in the tool's own `-?` help. It is not available here, so this block
+has not been executed — which is why the evidence above is a table comparison and not a build log.
+Once a DLL is built from this source, it is packaged with that editor's installer.
 
 ## Install
 
@@ -109,6 +115,9 @@ Regenerate the published grid and model with:
 ```sh
 python3 kbd2klc.py <binary> -o /tmp/out.klc --matrix docs/matrix.md --model docs/model.json
 ```
+
+The `source` field of `docs/model.json` records the path of the binary it was dumped from, so
+regenerating it from another copy changes that one field and nothing else.
 
 ## Tests
 
