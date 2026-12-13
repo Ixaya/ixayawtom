@@ -68,8 +68,15 @@ Once a DLL is built from this source, it is packaged with that editor's installe
 from it. The installers of the shipped 1.0.3.4 distribution predate this source, are not rebuilt from
 it, and are not attached to this repository either.
 
-When a build exists and has been typed on, this section will carry the exact steps and the output of a
-clean install. Until then it stays empty rather than describing a download that does not exist.
+The source itself is one command away:
+
+```sh
+git clone https://github.com/Ixaya/ixayawtom.git
+```
+
+When a build exists and has been typed on, this section will carry the exact install steps and the
+output of a clean install. Until then it stays empty rather than describing a download that does not
+exist.
 
 ## Reproduce the source from the binary
 
